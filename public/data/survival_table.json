@@ -1,0 +1,58 @@
+[
+  {
+    "group": "High Risk",
+    "checkpoint": "1-year",
+    "days": 365,
+    "survival": 0.9644,
+    "n_patients": 434
+  },
+  {
+    "group": "High Risk",
+    "checkpoint": "2-year",
+    "days": 730,
+    "survival": 0.904,
+    "n_patients": 434
+  },
+  {
+    "group": "High Risk",
+    "checkpoint": "5-year",
+    "days": 1825,
+    "survival": 0.6448,
+    "n_patients": 434
+  },
+  {
+    "group": "High Risk",
+    "checkpoint": "10-year",
+    "days": 3650,
+    "survival": 0.2137,
+    "n_patients": 434
+  },
+  {
+    "group": "Low Risk",
+    "checkpoint": "1-year",
+    "days": 365,
+    "survival": 0.9975,
+    "n_patients": 434
+  },
+  {
+    "group": "Low Risk",
+    "checkpoint": "2-year",
+    "days": 730,
+    "survival": 0.9975,
+    "n_patients": 434
+  },
+  {
+    "group": "Low Risk",
+    "checkpoint": "5-year",
+    "days": 1825,
+    "survival": 0.972,
+    "n_patients": 434
+  },
+  {
+    "group": "Low Risk",
+    "checkpoint": "10-year",
+    "days": 3650,
+    "survival": 0.8559,
+    "n_patients": 434
+  }
+]

@@ -1,0 +1,222 @@
+[
+  {
+    "gene": "ENSG00000170835",
+    "hazard_ratio": 1.4113,
+    "lower_95": 1.2004,
+    "upper_95": 1.6592,
+    "p_value": 3.011012177444065e-05,
+    "log_p": 4.521287488065432,
+    "coef": 0.3445,
+    "direction": "Risk",
+    "selected": true
+  },
+  {
+    "gene": "ENSG00000120471",
+    "hazard_ratio": 0.6759,
+    "lower_95": 0.5608,
+    "upper_95": 0.8148,
+    "p_value": 3.966956712920397e-05,
+    "log_p": 4.401542538482839,
+    "coef": -0.3916,
+    "direction": "Protective",
+    "selected": true
+  },
+  {
+    "gene": "ENSG00000110243",
+    "hazard_ratio": 1.36,
+    "lower_95": 1.1674,
+    "upper_95": 1.5845,
+    "p_value": 7.974900833721155e-05,
+    "log_p": 4.098274708601246,
+    "coef": 0.3075,
+    "direction": "Risk",
+    "selected": true
+  },
+  {
+    "gene": "ENSG00000244694",
+    "hazard_ratio": 1.4302,
+    "lower_95": 1.193,
+    "upper_95": 1.7144,
+    "p_value": 0.0001098180077096318,
+    "log_p": 3.9593264394152206,
+    "coef": 0.3578,
+    "direction": "Risk",
+    "selected": true
+  },
+  {
+    "gene": "ENSG00000260573",
+    "hazard_ratio": 1.4338,
+    "lower_95": 1.1936,
+    "upper_95": 1.7223,
+    "p_value": 0.00011692732517615754,
+    "log_p": 3.932083985104434,
+    "coef": 0.3603,
+    "direction": "Risk",
+    "selected": true
+  },
+  {
+    "gene": "ENSG00000250337",
+    "hazard_ratio": 1.3487,
+    "lower_95": 1.1573,
+    "upper_95": 1.5718,
+    "p_value": 0.00012825126859007766,
+    "log_p": 3.8919383303959068,
+    "coef": 0.2991,
+    "direction": "Risk",
+    "selected": false
+  },
+  {
+    "gene": "ENSG00000265933",
+    "hazard_ratio": 1.3319,
+    "lower_95": 1.1499,
+    "upper_95": 1.5427,
+    "p_value": 0.00013215156218818105,
+    "log_p": 3.878927698626129,
+    "coef": 0.2866,
+    "direction": "Risk",
+    "selected": true
+  },
+  {
+    "gene": "ENSG00000171951",
+    "hazard_ratio": 1.371,
+    "lower_95": 1.1614,
+    "upper_95": 1.6185,
+    "p_value": 0.00019348092466764556,
+    "log_p": 3.7133618457352235,
+    "coef": 0.3156,
+    "direction": "Risk",
+    "selected": true
+  },
+  {
+    "gene": "ENSG00000256589",
+    "hazard_ratio": 1.3514,
+    "lower_95": 1.1505,
+    "upper_95": 1.5874,
+    "p_value": 0.0002448256571672726,
+    "log_p": 3.6111430710759898,
+    "coef": 0.3012,
+    "direction": "Risk",
+    "selected": true
+  },
+  {
+    "gene": "ENSG00000287446",
+    "hazard_ratio": 1.3581,
+    "lower_95": 1.1479,
+    "upper_95": 1.6068,
+    "p_value": 0.0003594735009727958,
+    "log_p": 3.4443331186481565,
+    "coef": 0.3061,
+    "direction": "Risk",
+    "selected": false
+  },
+  {
+    "gene": "ENSG00000288040",
+    "hazard_ratio": 1.3317,
+    "lower_95": 1.1363,
+    "upper_95": 1.5607,
+    "p_value": 0.0004029098973143706,
+    "log_p": 3.3947920642169267,
+    "coef": 0.2865,
+    "direction": "Risk",
+    "selected": true
+  },
+  {
+    "gene": "ENSG00000238711",
+    "hazard_ratio": 1.3576,
+    "lower_95": 1.1448,
+    "upper_95": 1.6101,
+    "p_value": 0.0004416055110332501,
+    "log_p": 3.354965515450063,
+    "coef": 0.3057,
+    "direction": "Risk",
+    "selected": true
+  },
+  {
+    "gene": "ENSG00000236459",
+    "hazard_ratio": 1.3657,
+    "lower_95": 1.146,
+    "upper_95": 1.6276,
+    "p_value": 0.0004967505745903753,
+    "log_p": 3.3038616218703165,
+    "coef": 0.3117,
+    "direction": "Risk",
+    "selected": true
+  },
+  {
+    "gene": "ENSG00000264589",
+    "hazard_ratio": 0.7242,
+    "lower_95": 0.6029,
+    "upper_95": 0.8699,
+    "p_value": 0.0005613549828952194,
+    "log_p": 3.250762417964666,
+    "coef": -0.3227,
+    "direction": "Protective",
+    "selected": false
+  },
+  {
+    "gene": "ENSG00000161133",
+    "hazard_ratio": 1.3496,
+    "lower_95": 1.1364,
+    "upper_95": 1.6028,
+    "p_value": 0.0006311016010473279,
+    "log_p": 3.1999007180582497,
+    "coef": 0.2998,
+    "direction": "Risk",
+    "selected": false
+  },
+  {
+    "gene": "ENSG00000213871",
+    "hazard_ratio": 1.3375,
+    "lower_95": 1.1307,
+    "upper_95": 1.5823,
+    "p_value": 0.0006921293243370589,
+    "log_p": 3.1598127500541757,
+    "coef": 0.2908,
+    "direction": "Risk",
+    "selected": false
+  },
+  {
+    "gene": "ENSG00000265984",
+    "hazard_ratio": 0.6991,
+    "lower_95": 0.5682,
+    "upper_95": 0.8603,
+    "p_value": 0.0007184070341637709,
+    "log_p": 3.143629423997274,
+    "coef": -0.3579,
+    "direction": "Protective",
+    "selected": true
+  },
+  {
+    "gene": "ENSG00000266900",
+    "hazard_ratio": 1.3546,
+    "lower_95": 1.1361,
+    "upper_95": 1.6152,
+    "p_value": 0.0007223835213520619,
+    "log_p": 3.1412321694878704,
+    "coef": 0.3035,
+    "direction": "Risk",
+    "selected": false
+  },
+  {
+    "gene": "ENSG00000236496",
+    "hazard_ratio": 0.7507,
+    "lower_95": 0.6346,
+    "upper_95": 0.8879,
+    "p_value": 0.0008158455270842852,
+    "log_p": 3.088392063164801,
+    "coef": -0.2868,
+    "direction": "Protective",
+    "selected": true
+  },
+  {
+    "gene": "ENSG00000104998",
+    "hazard_ratio": 0.7319,
+    "lower_95": 0.6083,
+    "upper_95": 0.8806,
+    "p_value": 0.000940787268568472,
+    "log_p": 3.0265085684234125,
+    "coef": -0.3122,
+    "direction": "Protective",
+    "selected": false
+  }
+]
