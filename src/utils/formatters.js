@@ -32,3 +32,12 @@ export const getCIndexRating = (ci) =>
 
 export const abbreviatePatient = (id, len = 10) =>
   id && id.length > len ? `${id.slice(0, len)}…` : id
+
+export const normalizeGeneId = (geneId) =>
+  geneId?.split('.')[0] ?? geneId
+
+export const resolveGeneName = (geneId, geneMap) => {
+  if (!geneId) return '—'
+  const baseId = normalizeGeneId(geneId)
+  return geneMap?.[baseId] ?? geneMap?.[geneId] ?? geneId
+}

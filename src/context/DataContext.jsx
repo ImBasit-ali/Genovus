@@ -9,6 +9,7 @@ const FILES = [
   'heatmap.json',
   'model_metrics.json',
   'survival_table.json',
+  'gene_map.json',
 ]
 
 const initialState = {
@@ -18,6 +19,7 @@ const initialState = {
   heatmap: null,
   metrics: null,
   survivalTable: null,
+  geneMap: null,
   loading: true,
   error: null,
 }
@@ -48,7 +50,7 @@ export function DataProvider({ children }) {
         return res.json()
       }),
     )
-      .then(([km, risk, forest, heat, metrics, survival]) => {
+      .then(([km, risk, forest, heat, metrics, survival, geneMap]) => {
         dispatch({
           type: 'SUCCESS',
           payload: {
@@ -58,6 +60,7 @@ export function DataProvider({ children }) {
             heatmap: heat,
             metrics,
             survivalTable: survival,
+            geneMap,
             loading: false,
             error: null,
           },

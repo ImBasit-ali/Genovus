@@ -12,10 +12,10 @@ import {
 } from 'recharts'
 import { useData } from '../../context/DataContext'
 import { hrBarColor } from '../../utils/colorHelpers'
-import { formatHR } from '../../utils/formatters'
+import { formatHR, resolveGeneName } from '../../utils/formatters'
 
 export default function GeneRankingBarChart() {
-  const { forestPlot } = useData()
+  const { forestPlot, geneMap } = useData()
 
   const data = useMemo(() => {
     if (!forestPlot?.length) return []
@@ -23,8 +23,8 @@ export default function GeneRankingBarChart() {
       .filter((g) => g.direction === 'Risk')
       .sort((a, b) => b.hazard_ratio - a.hazard_ratio)
       .slice(0, 10)
-      .map((g) => ({ ...g, name: g.gene }))
-  }, [forestPlot])
+      .map((g) => ({ ...g, name: resolveGeneName(g.gene, geneMap) }))
+  }, [forestPlot, geneMap])
 
   if (!data.length) return null
 
@@ -40,7 +40,7 @@ export default function GeneRankingBarChart() {
             dataKey="name"
             stroke="#475569"
             tick={{ fill: '#94a3b8', fontSize: 11 }}
-            width={55}
+            width={80}
           />
           <Tooltip
             contentStyle={{ background: '#1a2235', border: '1px solid #1e2d45', borderRadius: 8 }}

@@ -5,7 +5,7 @@ import MetricCard, { CIndexArc, PValueDisplay } from '../components/shared/Metri
 import RiskGroupPieChart from '../components/charts/RiskGroupPieChart'
 import KMCurveChart from '../components/charts/KMCurveChart'
 import SurvivalTable from '../components/charts/SurvivalTable'
-import { getCIndexRating } from '../utils/formatters'
+import { getCIndexRating, resolveGeneName } from '../utils/formatters'
 
 const container = {
   hidden: { opacity: 0 },
@@ -16,7 +16,7 @@ const container = {
 }
 
 export default function Overview() {
-  const { metrics } = useData()
+  const { metrics, geneMap } = useData()
   if (!metrics) return null
 
   return (
@@ -81,9 +81,10 @@ export default function Overview() {
             {metrics.selected_genes?.map((g) => (
               <span
                 key={g}
-                className="bg-[#1a2235] text-cyan-400 text-xs rounded px-2 py-1 font-mono"
+                className="bg-[#1a2235] text-cyan-400 text-xs rounded px-2 py-1"
+                title={g}
               >
-                {g}
+                {resolveGeneName(g, geneMap)}
               </span>
             ))}
           </div>

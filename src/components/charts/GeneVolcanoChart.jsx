@@ -12,10 +12,10 @@ import {
   ZAxis,
 } from 'recharts'
 import { useData } from '../../context/DataContext'
-import { getRiskColor } from '../../utils/formatters'
+import { resolveGeneName } from '../../utils/formatters'
 
 export default function GeneVolcanoChart() {
-  const { forestPlot } = useData()
+  const { forestPlot, geneMap } = useData()
 
   const { riskData, protData, topLabels } = useMemo(() => {
     if (!forestPlot?.length) return { riskData: [], protData: [], topLabels: [] }
@@ -25,7 +25,8 @@ export default function GeneVolcanoChart() {
     const top = [...forestPlot].sort((a, b) => b.log_p - a.log_p).slice(0, 5)
     const map = (list, fill) =>
       list.map((g) => ({
-        gene: g.gene,
+        gene: resolveGeneName(g.gene, geneMap),
+        geneId: g.gene,
         coef: g.coef,
         negLogP: g.log_p,
         hr: g.hazard_ratio,
@@ -38,21 +39,22 @@ export default function GeneVolcanoChart() {
       otherData: map(other, '#64748b'),
       topLabels: top,
     }
-  }, [forestPlot])
+  }, [forestPlot, geneMap])
 
   const otherData = useMemo(() => {
     if (!forestPlot?.length) return []
     return forestPlot
       .filter((g) => !g.selected)
       .map((g) => ({
-        gene: g.gene,
+        gene: resolveGeneName(g.gene, geneMap),
+        geneId: g.gene,
         coef: g.coef,
         negLogP: g.log_p,
         hr: g.hazard_ratio,
         p: g.p_value,
         fill: '#64748b',
       }))
-  }, [forestPlot])
+  }, [forestPlot, geneMap])
 
   if (!forestPlot?.length) return null
 
@@ -86,8 +88,8 @@ export default function GeneVolcanoChart() {
       </ResponsiveContainer>
       <div className="flex flex-wrap gap-2 mt-2">
         {topLabels.map((g) => (
-          <span key={g.gene} className="text-xs text-[#475569] font-mono">
-            {g.gene}
+          <span key={g.gene} className="text-xs text-[#475569]" title={g.gene}>
+            {resolveGeneName(g.gene, geneMap)}
           </span>
         ))}
       </div>

@@ -2,11 +2,11 @@ import { useMemo } from 'react'
 import Plot from './Plot'
 import { useData } from '../../context/DataContext'
 import { getRiskColor } from '../../utils/formatters'
-import { formatHR } from '../../utils/formatters'
+import { formatHR, resolveGeneName } from '../../utils/formatters'
 import { darkLayout, darkConfig } from '../../utils/plotlyTheme'
 
 export default function ForestPlot() {
-  const { forestPlot } = useData()
+  const { forestPlot, geneMap } = useData()
 
   const { data, layout } = useMemo(() => {
     if (!forestPlot?.length) return { data: [], layout: {} }
@@ -16,7 +16,7 @@ export default function ForestPlot() {
       .slice(0, 20)
       .reverse()
 
-    const genes = top.map((g) => g.gene)
+    const genes = top.map((g) => resolveGeneName(g.gene, geneMap))
     const hrs = top.map((g) => g.hazard_ratio)
     const colors = top.map((g) => (g.direction === 'Risk' ? '#ef4444' : '#22c55e'))
     const symbols = top.map((g) => (g.selected ? 'circle' : 'circle-open'))
@@ -26,9 +26,9 @@ export default function ForestPlot() {
 
     const maxX = Math.max(...top.map((t) => t.upper_95)) * 1.2
 
-    const annotations = top.map((g) => ({
+    const annotations = top.map((g, i) => ({
       x: maxX,
-      y: g.gene,
+      y: genes[i],
       xanchor: 'left',
       text: `${formatHR(g.hazard_ratio)}  p=${g.p_value < 0.001 ? g.p_value.toExponential(1) : g.p_value.toFixed(3)} [${g.direction}]`,
       showarrow: false,
@@ -87,7 +87,7 @@ export default function ForestPlot() {
         annotations,
       },
     }
-  }, [forestPlot])
+  }, [forestPlot, geneMap])
 
   if (!data.length) return null
 

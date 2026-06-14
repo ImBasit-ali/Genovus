@@ -1,17 +1,17 @@
 import { useMemo } from 'react'
 import Plot from './Plot'
 import { useData } from '../../context/DataContext'
-import { getRiskColor, abbreviatePatient } from '../../utils/formatters'
+import { getRiskColor, abbreviatePatient, resolveGeneName } from '../../utils/formatters'
 import { darkLayout, darkConfig } from '../../utils/plotlyTheme'
 
 export default function GeneHeatmap() {
-  const { heatmap } = useData()
+  const { heatmap, geneMap } = useData()
 
   const { data, layout } = useMemo(() => {
     if (!heatmap?.values?.length) return { data: [], layout: {} }
 
     const xLabels = heatmap.patients.map((p) => abbreviatePatient(p, 12))
-    const groupColors = heatmap.groups.map((g) => getRiskColor(g))
+    const yLabels = heatmap.genes.map((g) => resolveGeneName(g, geneMap))
 
     return {
       data: [
@@ -19,7 +19,8 @@ export default function GeneHeatmap() {
           type: 'heatmap',
           z: heatmap.values,
           x: xLabels,
-          y: heatmap.genes,
+          y: yLabels,
+          customdata: heatmap.genes.map((g) => resolveGeneName(g, geneMap)),
           zmin: -3,
           zmax: 3,
           colorscale: [
@@ -32,7 +33,7 @@ export default function GeneHeatmap() {
             tickfont: { color: '#94a3b8' },
             titlefont: { color: '#94a3b8' },
           },
-          hovertemplate: 'Gene: %{y}<br>Patient: %{x}<br>Z: %{z:.2f}<extra></extra>',
+          hovertemplate: 'Gene: %{customdata}<br>Patient: %{x}<br>Z: %{z:.2f}<extra></extra>',
         },
       ],
       layout: {
@@ -59,7 +60,7 @@ export default function GeneHeatmap() {
         })),
       },
     }
-  }, [heatmap])
+  }, [heatmap, geneMap])
 
   if (!data.length) return null
 
